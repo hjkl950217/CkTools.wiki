@@ -2,7 +2,7 @@
 
 * [安装](%E5%AE%89%E8%A3%85)
 * [CkTools.Fp✨](CkTools.Fp)
-    * [Pipe](CkTools.Fp-Pipe)
+    * [Pipe](CkTools.Fp.Pipe)
     * [Do]()
 
 
