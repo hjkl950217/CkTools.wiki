@@ -1,9 +1,17 @@
 CkTools最具特色的库之一，目的是将FP(函数式编程)的一些理念以非常方便的形式嵌入到传统OOP代码中,旨在让业务代码阅读通畅、逻辑顺达。
 
-C#社区中有[CSharpFunctionalExtensions](https://github.com/vkhorikov/CSharpFunctionalExtensions)、[language-ext](https://github.com/louthy/language-ext)这样非常优秀的FP库。但我在查看这些库后发现他们都是非常FP化的扩展库，对大多数非FP的开发者来说，里面繁杂的理念、繁多的FP对象存在上手困难的情况。鉴于此，我自己移植了FP中最有帮助的`管道`和`柯里化`，让传统OOP开发者也能借助FP让业务代码顺畅。
+C#社区中有[CSharpFunctionalExtensions](https://github.com/vkhorikov/CSharpFunctionalExtensions)、[language-ext](https://github.com/louthy/language-ext) 这样非常优秀的FP库。但我在查看这些库后发现他们都是非常FP化的扩展库，对大多数非FP的开发者来说，里面繁杂的理念、繁多的FP对象存在上手困难的情况。鉴于此，我自己移植了FP中最有帮助的一些概念，让传统OOP开发者也能借助FP让业务代码顺畅。
+关于函数式，可以参考[这本书](https://llh911001.gitbooks.io/mostly-adequate-guide-chinese/content/)，本库一些设计也是参考此书
 
 
-## 使用FP之前要说
+
+## 特性
+
+- [x] 上手简单，不懂FP也能有帮助；
+- [x] 提供功能性API，如`PipeIf`；
+- [x] 适配C#特点，比如泛型`Compose`
+
+## 和OOP的不同点
 FP和OOP最大的不同是将逻辑本身当成一种需要设计的部分，在使用FP时需要有一个略微的思维转变。
 
 OOP： 管理的目标是数据，关心的是对象与对象之间的数据流动以及产生的变化
@@ -11,9 +19,27 @@ FP:	  管理的对象是业务逻辑本身，关心的是如何组织逻辑来�
 
 所以用FP的话，面对的是`函数`而不是`数据`
 
+另外一个不同点是组合函数时是**右结合**，这是大多数函数式语言的方式，**本库也保留了右结合**。
+举例:
+	1. 左结合: compose("abc",toUpperCase, exclaim); //ABC!  
+	2. 右结合: compose(exclaim, toUpperCase,"abc");	//ABC!
+
+但基于对象的`Pipe`和`Do`系列依然保持**左结合**，因为这基于对象的系列是为了开发人员快速上手，从OOP思想向FP的一个过度。
 
 
 
+## 关于本函数库
+函数式中如果要真正好用，需要做大量适配(比如xxIf、xxAsync),我本人并没有那么多时间全部适配，仅仅只能将工作中我遇到了、需要扩展的部分添加进来。所以如果你用的时候感觉缺失了某个功能函数，欢迎提PR过来，一起维护它。
 
+
+## 基于对象的管道的不同版本
+在整体逻辑构建完时，你可能需要对逻辑做一些微调(比如增加异常处理、条件选择)，此时可以用一些
+
+
+Try版本:异常兼容版本,用于委托执行异常时整体不报错，使用必要条件:传递默认值或异常处理函数
+If版本:条件选择版本，使用必要条件:传递bool或判断函数
+Async版本:异步版本,用于异步代码
+
+上同版本会还有些相互叠加的版本(如`TryPipeIfAsync`)，依据你的实际情况做选择即可。
 
 
