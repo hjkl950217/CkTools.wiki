@@ -2,8 +2,8 @@
 
 * [安装](%E5%AE%89%E8%A3%85)
 * [CkTools.Fp✨](CkTools.Fp)
-    * [Pipe](CkTools.Fp.Pipe)
-    * [Do]()
+    * [Pipe-object基于对象的管道](CkTools.Fp.PipeObject)
+    * [Do-object基于对象的管道]()
 
 
 ## 学习与交流
