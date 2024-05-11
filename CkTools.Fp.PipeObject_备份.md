@@ -16,7 +16,7 @@ Pipe的含义:在当前对象后面执行附加的操作
 
 示例：
 
-``` 
+```
 //复合同步版本
 byte a = 0x63;//c的16进制
 string result = a
@@ -38,7 +38,7 @@ Task<string> result = a
     .PipeAsync(t => new string(t));//char[] -> string
 result.Wait();
 Assert.Equal("d", result.Result);
-``` 
+```
 
 Pipe和其他变种(`PipeIf`,`TryPipe`,`PipeAsync`)... 都是在数据对象上直接的扩展方法，
 
@@ -60,6 +60,7 @@ Pipe-Object的API一览：
 
 Try版本:异常兼容版本,用于委托执行异常时整体不报错
 
+|函数名称|作用|
 |--|--|
 |Pipe|最基本的管道方法|
 |PipeIf|当第一个参数为`true`时执行传递的委托|
@@ -69,8 +70,3 @@ Try版本:异常兼容版本,用于委托执行异常时整体不报错
 |PipeIfAsync|`Pipe`的`If`+`Async`版本|
 |TryPipeAsync|`Pipe`的`Try`+`Async`版本|
 |TryPipeIfAsync|`Pipe`的`Try`+`If`+`Async`版本|
-
-
-
-
-
