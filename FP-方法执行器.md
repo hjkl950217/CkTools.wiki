@@ -31,8 +31,6 @@ int result = actionExecuter.ExecuteAndResult();//执行并返回结果
 actionExecuter.Execute();//执行 不返回结果
 int result=actionExecuter.Result;//取出结果
 
-//Continue().End()
-
 ```
 
 ## 支持的管道类型
