@@ -15,23 +15,62 @@ this.actionExecuter
 
 ## 使用方式
 ```csharp
+//初始化
 ActionExecuter<int> actionExecuter = ActionExecuter<int>.Init();
-
 //ActionExecuter actionExecuter = ActionExecuter.Init();//无返回值时
 //ActionExecuter<int> actionExecuter = ActionExecuter.Init((int t)=>100);//通过一个默认值函数初始化
 
+//配置管道
 actionExecuter
     .Pipe(函数)
     .PipeTry(函数)
     .MayEndPipe(bool值,后续函数)//为true时执行后续函数
     .PipeTry(函数,异常处理函数)
 
+//执行
 int result = actionExecuter.ExecuteAndResult();//执行并返回结果
-
 actionExecuter.Execute();//执行 不返回结果
 int result=actionExecuter.Result;//取出结果
 
 ```
+
+推荐使用一整个`Class`来写，这样可以对外屏蔽细节，如:
+```csharp
+    public class IdGenerator
+    {
+        private readonly ActionExecuter<string> executer;
+        private string companyId = string.Empty;
+        private string name = string.Empty;
+        private string age = string.Empty;
+
+        //假定传递进来的查询参数，dbCtx为数据库上下文对象，companyName为公司名称
+        public IdGenerator(string companyName, object dbCtx)
+        {
+            this.executer = ActionExecuter<string>.Init("0000");//初始化默认返回值 也可以不传
+
+            this.executer
+                .Pipe(this.SetCompanyId)
+                .Pipe(this.SetName)
+                .Pipe(this.SetAge)
+                .Pipe(this.BuildId);
+        }
+
+        //对外暴露的 方法
+        public string GetId() => this.executer.ExecuteAndResult();
+
+        //内部的步骤方法
+        private void SetCompanyId() => this.companyId = "cd";//假定读取过数据库后获取到的公司Id为"cd"
+        private void SetName() => this.name = "zs";
+        private void SetAge() => this.age = "25";
+        private void BuildId() => this.executer.Result = $"{this.companyId}{this.name}{this.age}";//设置结果
+    }
+
+//调用时-每次
+new IdGenerator("cd",ctx).GetId();
+```
+executer实例不管调用几次`Execute`或`ExecuteAndResult`都只会执行一次，避免过度执行。如果确实需要再次执行，可以调用`Reset`来重置标记。
+
+
 
 ## 支持的管道类型
 函数执行器的执行方式类似管道，每一段都是一个节点，后期考虑异步的版本。
