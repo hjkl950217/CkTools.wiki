@@ -9,4 +9,4 @@
 | 命令 | 用途 | 示例 |
 |---------|---------|---------|
 | combineToQt | 合并tracker地址后自动替换到qt配置中 | win： .\combineAllTracker.exe combineToQt <br/> docker: ./combineAllTracker combineToQt |
-| combineOnly | 执行后直接返回合并结果，用于自己构造脚本 | win： .\combineAllTracker.exe combineOnly <br/> docker: ./combineAllTracker combineOnly |
+| combineOnly | 执行后直接返回合并结果，用于自己构造脚本 | win： .\combineAllTracker.exe combineOnly <br/> docker: ./combineAllTracker combineOnly <br> 其他参数参考: <br/> ./combineAllTracker combineOnly -t console <br/> ./combineAllTracker combineOnly -t txt -o ./allTracker.txt |
